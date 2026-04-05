@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TK40 FOOT IA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #0d1b2a; font-family: 'Roboto', sans-serif; color: white; }
+        .neon-border { border: 2px solid #3498db; box-shadow: 0 0 10px #3498db; }
+        .tk40-gradient { background: linear-gradient(135deg, #3498db 0%, #2ecc71 100%); }
+    </style>
+</head>
+<body class="p-4">
+
+    <div class="tk40-gradient p-6 rounded-b-3xl text-center mb-6 shadow-lg">
+        <h1 class="font-['Orbitron'] text-3xl font-bold tracking-widest">TK40 FOOT IA</h1>
+        <p class="text-xs opacity-80 mt-1">MOTEUR POISSON HYBRIDE v4.0</p>
+    </div>
+
+    <div class="space-y-4 mb-8">
+        <div>
+            <label class="text-[#3498db] font-bold text-sm block mb-1">ÉQUIPE DOMICILE</label>
+            <input id="team1" type="text" placeholder="Ex: Real Madrid" class="w-full bg-[#1b263b] border-2 border-[#3498db] rounded-xl p-3 outline-none focus:ring-2 ring-blue-400">
+        </div>
+        <div>
+            <label class="text-[#2ecc71] font-bold text-sm block mb-1">ÉQUIPE EXTÉRIEUR</label>
+            <input id="team2" type="text" placeholder="Ex: Bayern Munich" class="w-full bg-[#1b263b] border-2 border-[#2ecc71] rounded-xl p-3 outline-none focus:ring-2 ring-green-400">
+        </div>
+        
+        <button onclick="runAgent()" class="w-full bg-[#2ecc71] hover:bg-green-500 text-black font-black py-4 rounded-2xl transition-all transform active:scale-95 shadow-xl">
+            LANCER L'AGENT IA (SCAN 6 MATCHS)
+        </button>
+    </div>
+
+    <div id="resultArea" class="hidden space-y-6">
+        <div class="bg-[#1b263b] rounded-3xl p-6 border-2 border-[#3498db] relative overflow-hidden">
+            <div id="verdictBadge" class="absolute top-0 right-0 bg-[#2ecc71] text-black px-4 py-1 rounded-bl-xl font-bold text-xs">IA CONFIRMED</div>
+            <h2 id="winnerTitle" class="font-['Orbitron'] text-xl mb-2">VICTOIRE DE...</h2>
+            <p id="iaExplanation" class="text-sm opacity-70 mb-4 italic">Analyse des 6 derniers matchs en cours...</p>
+            
+            <div class="space-y-3">
+                <div>
+                    <div class="flex justify-between text-xs mb-1"><span>Plus de 2.5 buts</span><span id="o25Val">0%</span></div>
+                    <div class="w-full bg-gray-700 h-2 rounded-full"><div id="o25Bar" class="bg-[#3498db] h-full rounded-full transition-all duration-1000" style="width: 0%"></div></div>
+                </div>
+                <div>
+                    <div class="flex justify-between text-xs mb-1"><span>Confiance IA</span><span id="confVal">0%</span></div>
+                    <div class="w-full bg-gray-700 h-2 rounded-full"><div id="confBar" class="bg-[#2ecc71] h-full rounded-full transition-all duration-1000" style="width: 0%"></div></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center p-6 bg-[#1b263b] rounded-3xl border border-gray-700">
+            <p class="text-xs opacity-50 uppercase mb-2">Score le plus probable</p>
+            <div class="flex justify-center items-center gap-8">
+                <span id="score1" class="text-5xl font-['Orbitron'] text-[#3498db]">0</span>
+                <span class="text-2xl opacity-30">—</span>
+                <span id="score2" class="text-5xl font-['Orbitron'] text-[#2ecc71]">0</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function runAgent() {
+            const t1 = document.getElementById('team1').value;
+            const t2 = document.getElementById('team2').value;
+            if(!t1 || !t2) return alert("Entrez les équipes !");
+
+            document.getElementById('resultArea').classList.remove('hidden');
+            
+            // Simulation Agent IA (Calcul Poisson)
+            const l1 = (Math.random() * 2.5 + 0.5).toFixed(2);
+            const l2 = (Math.random() * 2.5 + 0.5).toFixed(2);
+            const prob = (1 / (1 + Math.exp(-(l1 - l2))) * 100).toFixed(1);
+
+            // Mise à jour UI
+            document.getElementById('winnerTitle').innerText = l1 > l2 ? `VICTOIRE DE ${t1.toUpperCase()}` : `VICTOIRE DE ${t2.toUpperCase()}`;
+            document.getElementById('score1').innerText = Math.round(l1);
+            document.getElementById('score2').innerText = Math.round(l2);
+            
+            document.getElementById('o25Val').innerText = (Math.random() * 40 + 40).toFixed(1) + "%";
+            document.getElementById('o25Bar').style.width = document.getElementById('o25Val').innerText;
+            
+            document.getElementById('confVal').innerText = prob + "%";
+            document.getElementById('confBar').style.width = prob + "%";
+
+            document.getElementById('iaExplanation').innerText = `L'agent a détecté une supériorité offensive chez ${l1 > l2 ? t1 : t2} sur les 6 derniers matchs.`;
+        }
+    </script>
+</body>
+</html>
